@@ -11,7 +11,6 @@ MAX_RADIUS = 200 # in mm
 
 PAPER_FRAME_HEIGHT = 1.0
 
-
 def load_cells():
     try:
         with open("data/quintant_cells.json", 'r') as f:
@@ -54,6 +53,14 @@ def generate_quintant(cells, offset = 0.0, height = TOTAL_HEIGHT):
         # total_shape = total_shape.cut(cell_shape)
         # total_shape = total_shape.cut(led_hole.rotate((0, 0, 0), (0, 0, 1), math.degrees(angle)).translate((cell['center'][0], cell['center'][1], 0)))
         shape = shape.union(cell_shape)
+    return shape
+
+def generate_quintant_ordered(cells, offset = 0.0, height = TOTAL_HEIGHT):
+    shape = generate_quintant(cells, offset = offset, height = height)
+    for i, cell in enumerate(cells):
+        radius = 1.0 + i * 0.4
+        hole = cq.Workplane("XY").circle(radius).extrude(height + BASE_HEIGHT)
+        shape = shape.cut(hole.translate((cell['center'][0], cell['center'][1], 0)))
     return shape
 
 def generate_main_plate():
@@ -140,13 +147,13 @@ def intersection_resolve_test():
 
 cells = load_cells()
 
-shape = generate_intersected_quintant(cells)
-shape2 = shape.rotate((0, 0, 0), (0, 0, 1), 72)
-shape3 = shape.rotate((0, 0, 0), (0, 0, 1), -72)
-shape4 = shape.rotate((0, 0, 0), (0, 0, 1), 72 * 2)
-shape5 = shape.rotate((0, 0, 0), (0, 0, 1), 72 * 3)
+shape_base = generate_quintant_ordered(cells)
 
-
+# shape = generate_intersected_quintant(cells)
+# shape2 = shape.rotate((0, 0, 0), (0, 0, 1), 72)
+# shape3 = shape.rotate((0, 0, 0), (0, 0, 1), -72)
+# shape4 = shape.rotate((0, 0, 0), (0, 0, 1), 72 * 2)
+# shape5 = shape.rotate((0, 0, 0), (0, 0, 1), 72 * 3)
 
 # shapes = intersection_resolve_test()
 # shapes2 = generate_quadrants(shapes)
@@ -155,4 +162,4 @@ shape5 = shape.rotate((0, 0, 0), (0, 0, 1), 72 * 3)
 
 # stot = s0.union(s1).union(s2).union(s3)
 
-# s333 = generate_main_plate()
+# s333 = generate_main_plate(
