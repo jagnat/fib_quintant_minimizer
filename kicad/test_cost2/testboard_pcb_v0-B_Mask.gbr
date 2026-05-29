@@ -1,0 +1,50 @@
+%TF.GenerationSoftware,KiCad,Pcbnew,9.0.7*%
+%TF.CreationDate,2026-02-20T21:50:56-08:00*%
+%TF.ProjectId,testboard_pcb_v0,74657374-626f-4617-9264-5f7063625f76,rev?*%
+%TF.SameCoordinates,Original*%
+%TF.FileFunction,Soldermask,Bot*%
+%TF.FilePolarity,Negative*%
+%FSLAX46Y46*%
+G04 Gerber Fmt 4.6, Leading zero omitted, Abs format (unit mm)*
+G04 Created by KiCad (PCBNEW 9.0.7) date 2026-02-20 21:50:56*
+%MOMM*%
+%LPD*%
+G01*
+G04 APERTURE LIST*
+G04 Aperture macros list*
+%AMRotRect*
+0 Rectangle, with rotation*
+0 The origin of the aperture is its center*
+0 $1 length*
+0 $2 width*
+0 $3 Rotation angle, in degrees counterclockwise*
+0 Add horizontal line*
+21,1,$1,$2,0,0,$3*%
+G04 Aperture macros list end*
+%ADD10RotRect,1.700000X1.700000X355.700000*%
+%ADD11C,1.700000*%
+%ADD12RotRect,1.700000X1.700000X55.000000*%
+%ADD13RotRect,1.700000X1.700000X247.600000*%
+G04 APERTURE END LIST*
+D10*
+%TO.C,Out*%
+X215580890Y-129634300D03*
+D11*
+X215390440Y-132167152D03*
+X215200000Y-134700000D03*
+%TD*%
+D12*
+%TO.C,Ext*%
+X55200000Y-52200000D03*
+D11*
+X57280647Y-53656885D03*
+X59361292Y-55113767D03*
+%TD*%
+D13*
+%TO.C,In*%
+X52200000Y-75500000D03*
+D11*
+X49851650Y-74532085D03*
+X47503302Y-73564162D03*
+%TD*%
+M02*
