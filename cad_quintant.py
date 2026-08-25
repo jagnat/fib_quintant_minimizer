@@ -28,16 +28,27 @@ def load_cells():
     print(f"Scale factor: {scale_factor}")
     print(f"min_x: {min_x} max_x: {max_x}")
     print(f"min_y: {min_y} max_y: {max_y}")
+    # Rotate points by 1/5 if they are index 0, 1, 2, 5, 6, 9, 10, 14, 15
+    # rotate_indices = {0, 1, 2, 5, 6, 9, 10, 14, 15}
+    rotate_indices = {}
+    rotate_angle = -2 * math.pi / 5  # 1/5 of a full turn (72 degrees)
+
+    def rotate_point(x, y, angle):
+        cos_a = math.cos(angle)
+        sin_a = math.sin(angle)
+        return (x * cos_a - y * sin_a, x * sin_a + y * cos_a)
+
     cells = []
-    for cell in cells_data:
+    for idx, cell in enumerate(cells_data):
+        angle = rotate_angle if idx in rotate_indices else 0.0
+        center_x, center_y = rotate_point(cell['centerX'], cell['centerY'], angle)
         scaled_cell = {
             'center': (
-                (cell['centerX']) * scale_factor,
-                (cell['centerY']) * scale_factor
+                center_x * scale_factor,
+                center_y * scale_factor
             ),
             'vertices': [
-                ((v['x']) * scale_factor, 
-                 (v['y']) * scale_factor)
+                tuple(coord * scale_factor for coord in rotate_point(v['x'], v['y'], angle))
                 for v in cell['vertices']
             ],
         }
@@ -99,8 +110,8 @@ def generate_intersected_quintant(cells):
     quintant3 = regularQuintant.rotate((0, 0, 0), (0, 0, 1), -72)
     
     
-    cellCutQuintant = generate_quintant(cells, offset = -WALL_THICKNESS / 2, height = TOTAL_HEIGHT)
-    
+    cellCutQuintant = generate_quintant(cells, offset = -WALL_THICKNESS / 2, height = TOTAL_HEIGHT + 122)
+
     led_hole = (
         cq.Workplane("XY")
         .sketch()
@@ -112,7 +123,7 @@ def generate_intersected_quintant(cells):
     for i, cell in enumerate(cells):
         holes = holes.union(led_hole.translate((cell['center'][0], cell['center'][1], 0)))
     
-    return expandedQuintant.cut(quintant2).cut(quintant3).cut(cellCutQuintant.translate((0, 0, BASE_HEIGHT))).cut(holes)
+    return expandedQuintant.cut(quintant2).cut(quintant3).cut(cellCutQuintant.translate((0, 0, 0))).cut(holes)
 
 def intersection_resolve_test():
     total_shape = cq.Workplane("XY")
@@ -147,13 +158,13 @@ def intersection_resolve_test():
 
 cells = load_cells()
 
-shape_base = generate_quintant_ordered(cells)
+# shape_base = generate_quintant_ordered(cells)
 
-# shape = generate_intersected_quintant(cells)
-# shape2 = shape.rotate((0, 0, 0), (0, 0, 1), 72)
-# shape3 = shape.rotate((0, 0, 0), (0, 0, 1), -72)
-# shape4 = shape.rotate((0, 0, 0), (0, 0, 1), 72 * 2)
-# shape5 = shape.rotate((0, 0, 0), (0, 0, 1), 72 * 3)
+shape = generate_intersected_quintant(cells)
+shape2 = shape.rotate((0, 0, 0), (0, 0, 1), 72)
+shape3 = shape.rotate((0, 0, 0), (0, 0, 1), -72)
+shape4 = shape.rotate((0, 0, 0), (0, 0, 1), 72 * 2)
+shape5 = shape.rotate((0, 0, 0), (0, 0, 1), 72 * 3)
 
 # shapes = intersection_resolve_test()
 # shapes2 = generate_quadrants(shapes)
